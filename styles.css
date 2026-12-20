@@ -1558,6 +1558,7 @@ kbd {
 }
 
 .verb-filter-btn,
+.adj-filter-btn,
 .quiz-mode-btn {
   border: none;
   background: transparent;
@@ -1570,6 +1571,7 @@ kbd {
 }
 
 .verb-filter-btn.active,
+.adj-filter-btn.active,
 .quiz-mode-btn.active {
   background: var(--surface);
   color: var(--primary);
@@ -1636,6 +1638,15 @@ kbd {
 .ex-badge-animate { background: #dcfce7; color: #15803d; }
 .ex-badge-inanimate-neg { background: #fef3c7; color: #b45309; }
 .ex-badge-animate-neg { background: #fee2e2; color: #b91c1c; }
+
+.adj-badge-i-adj { background: #eef2ff; color: #3730a3; }
+.adj-badge-na-adj { background: #fdf2f8; color: #be185d; }
+
+.noun-badge-noun-pos { background: #dcfce7; color: #15803d; }
+.noun-badge-noun-neg { background: #fee2e2; color: #b91c1c; }
+.noun-badge-noun-past { background: #e0f2fe; color: #0369a1; }
+.noun-badge-noun-past-neg { background: #fef3c7; color: #b45309; }
+.noun-badge-noun-topic { background: #eef2ff; color: #3730a3; }
 
 .grammar-example-wrap {
   display: flex;
@@ -1751,6 +1762,12 @@ kbd {
   background: #f0fdf4;
   border-color: #bbf7d0;
   color: #166534;
+}
+
+.grammar-tip-callout.callout-sakura {
+  background: #fdf2f8;
+  border-color: #fbcfe8;
+  color: #9d174d;
 }
 
 .callout-icon {

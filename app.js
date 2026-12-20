@@ -81,7 +81,8 @@
     shShowZh: true,
     kanaScript: "hiragana",
     verbFilter: "core", // core | all | group1 | group2 | group3
-    quizMode: "verbs", // verbs | existence
+    adjFilter: "all", // all | i-adj | na-adj
+    quizMode: "verbs", // verbs | adjectives | nouns | existence
     quizCurrent: null,
     quizAnswered: false,
     quizCorrect: 0,
@@ -1175,7 +1176,11 @@
     return window.JAPANESE_STUDY_DATA?.grammar || {
       verbFormsSummary: [],
       verbConjugations: [],
+      adjectivePatterns: [],
+      nounPatterns: [],
       existencePatterns: [],
+      adjectiveQuiz: [],
+      nounQuiz: [],
       existenceQuiz: []
     };
   }
@@ -1259,6 +1264,65 @@
         noteTr.innerHTML = `<td colspan="6">💡 ${escapeHtml(v.note)}</td>`;
         tbody.appendChild(noteTr);
       }
+    });
+  }
+
+  function renderAdjectiveTable() {
+    const tbody = $("adjective-tbody");
+    if (!tbody) return;
+    const allRows = getGrammarData().adjectivePatterns || [];
+    const rows = allRows.filter((r) => ui.adjFilter === "all" || r.adjType === ui.adjFilter);
+    tbody.innerHTML = "";
+
+    rows.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="tone-pill adj-badge-${escapeHtml(row.adjType || "i-adj")}">${escapeHtml(row.categoryLabel)}</span></td>
+        <td><span class="pattern-code">${escapeHtml(row.form)}</span></td>
+        <td>
+          <div class="grammar-example-wrap">
+            <div>
+              <div class="grammar-ja-main">${escapeHtml(row.exampleJa)}</div>
+              ${row.exampleReading ? `<div class="grammar-ja-reading">${escapeHtml(row.exampleReading)}</div>` : ""}
+            </div>
+            <button class="btn-chip speak-ex-btn" type="button" title="朗讀例句">🔊</button>
+          </div>
+        </td>
+        <td>${escapeHtml(row.exampleZh)}</td>
+      `;
+      tr.querySelector(".speak-ex-btn").addEventListener("click", () => {
+        speakText(row.exampleJa, 0.92);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderNounTable() {
+    const tbody = $("noun-tbody");
+    if (!tbody) return;
+    const rows = getGrammarData().nounPatterns || [];
+    tbody.innerHTML = "";
+
+    rows.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="tone-pill noun-badge-${escapeHtml(row.badgeType || "noun-pos")}">${escapeHtml(row.usageLabel)}</span></td>
+        <td><span class="pattern-code">${escapeHtml(row.pattern)}</span></td>
+        <td>
+          <div class="grammar-example-wrap">
+            <div>
+              <div class="grammar-ja-main">${escapeHtml(row.exampleJa)}</div>
+              ${row.exampleReading ? `<div class="grammar-ja-reading">${escapeHtml(row.exampleReading)}</div>` : ""}
+            </div>
+            <button class="btn-chip speak-ex-btn" type="button" title="朗讀例句">🔊</button>
+          </div>
+        </td>
+        <td>${escapeHtml(row.exampleZh)}</td>
+      `;
+      tr.querySelector(".speak-ex-btn").addEventListener("click", () => {
+        speakText(row.exampleJa, 0.92);
+      });
+      tbody.appendChild(tr);
     });
   }
 
@@ -1359,24 +1423,23 @@
     };
   }
 
-  function buildExistenceQuizQuestion() {
-    const pool = getGrammarData().existenceQuiz || [];
-    if (!pool.length) return null;
+  function buildPoolQuizQuestion(pool, tagLabel, prefix) {
+    if (!pool || !pool.length) return null;
 
     let item = pool[Math.floor(Math.random() * pool.length)];
     for (let tries = 0; tries < 6; tries++) {
-      const key = `ex-${item.prompt}`;
+      const key = `${prefix}-${item.prompt}-${item.answer}`;
       if (key !== ui.quizLastKey) break;
       item = pool[Math.floor(Math.random() * pool.length)];
     }
-    ui.quizLastKey = `ex-${item.prompt}`;
+    ui.quizLastKey = `${prefix}-${item.prompt}-${item.answer}`;
 
     const fullSentence = item.prompt.replace(/（\s*）/g, item.answer);
     return {
-      tag: "存在句（あります / います）",
+      tag: tagLabel,
       question: item.prompt,
       subhint: `中文意思：${item.zh}`,
-      options: item.options,
+      options: shuffleArray(item.options),
       answer: item.answer,
       speakText: fullSentence,
       explain: item.explain
@@ -1384,7 +1447,17 @@
   }
 
   function loadNextQuizQuestion() {
-    const q = ui.quizMode === "verbs" ? buildVerbQuizQuestion() : buildExistenceQuizQuestion();
+    const g = getGrammarData();
+    let q = null;
+    if (ui.quizMode === "verbs") {
+      q = buildVerbQuizQuestion();
+    } else if (ui.quizMode === "adjectives") {
+      q = buildPoolQuizQuestion(g.adjectiveQuiz, "形容詞句型（い / な）", "adj");
+    } else if (ui.quizMode === "nouns") {
+      q = buildPoolQuizQuestion(g.nounQuiz, "名詞句（名詞＋です）", "noun");
+    } else {
+      q = buildPoolQuizQuestion(g.existenceQuiz, "存在句（あります / います）", "ex");
+    }
     if (!q) return;
 
     ui.quizCurrent = q;
@@ -1810,13 +1883,22 @@
       showToast("已新增自訂日文跟讀句！");
     });
 
-    // 動詞變化篩選 & 互動測驗
+    // 動詞 / 形容詞變化篩選 & 互動測驗
     document.querySelectorAll(".verb-filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".verb-filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         ui.verbFilter = btn.dataset.verbFilter;
         renderVerbConjugationTable();
+      });
+    });
+
+    document.querySelectorAll(".adj-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".adj-filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ui.adjFilter = btn.dataset.adjFilter;
+        renderAdjectiveTable();
       });
     });
 
@@ -1853,6 +1935,8 @@
     renderShadowingWorkspace();
     renderVerbSummaryTable();
     renderVerbConjugationTable();
+    renderAdjectiveTable();
+    renderNounTable();
     renderExistenceTable();
     loadNextQuizQuestion();
     renderStats();

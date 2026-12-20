@@ -55,7 +55,7 @@
       </button>
       <button class="mode-tab" data-mode="grammar">
         <span class="tab-icon">📘</span>
-        <span>動詞變化與句型</span>
+        <span>N5 文法與變化</span>
       </button>
     </nav>
   </header>
@@ -387,7 +387,9 @@
       <div class="grammar-jump-bar">
         <a href="#grammar-verb-summary" class="jump-pill">① 動詞四形總整理</a>
         <a href="#grammar-verb-table" class="jump-pill">② 動詞四形變化表</a>
-        <a href="#grammar-existence" class="jump-pill">③ 存在句（あります / います）</a>
+        <a href="#grammar-adjective" class="jump-pill">③ 形容詞句型</a>
+        <a href="#grammar-noun" class="jump-pill">④ 名詞句（です）</a>
+        <a href="#grammar-existence" class="jump-pill">⑤ 存在句（あります / います）</a>
         <a href="#grammar-quiz" class="jump-pill jump-pill-accent">🎯 互動練習測驗</a>
       </div>
 
@@ -460,11 +462,84 @@
         </div>
       </div>
 
-      <!-- ③ 存在句（あります / います） -->
-      <div id="grammar-existence" class="panel-card grammar-card">
+      <!-- ③ 形容詞句型（い形容詞 / な形容詞） -->
+      <div id="grammar-adjective" class="panel-card grammar-card">
         <div class="grammar-card-header">
           <div class="grammar-title-group">
             <span class="grammar-step-num">3</span>
+            <div>
+              <h2>形容詞句型（い形容詞 / な形容詞）</h2>
+              <p class="grammar-subtitle">掌握現在肯定、現在否定、過去肯定、過去否定的句尾變化，點擊 🔊 立即聽發音</p>
+            </div>
+          </div>
+          <div class="segmented" role="group" aria-label="形容詞篩選">
+            <button class="adj-filter-btn active" data-adj-filter="all" type="button">全部 (8)</button>
+            <button class="adj-filter-btn" data-adj-filter="i-adj" type="button">い形容詞</button>
+            <button class="adj-filter-btn" data-adj-filter="na-adj" type="button">な形容詞</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th style="width: 195px;">分類</th>
+                <th style="width: 24%;">形式</th>
+                <th>日文例句（點擊 🔊 朗讀）</th>
+                <th style="width: 20%;">中文翻譯</th>
+              </tr>
+            </thead>
+            <tbody id="adjective-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grammar-tip-callout callout-sakura">
+          <span class="callout-icon">🌸</span>
+          <div>
+            <strong>小提醒：</strong><strong>い形容詞＋い</strong>（去 い 變 くない／かった／くなかった）／ <strong>な形容詞不用＋な</strong>（直接接 です／じゃありません／でした），兩者句尾變化不同，請特別注意！
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 名詞句（名詞＋です 系列） -->
+      <div id="grammar-noun" class="panel-card grammar-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num">4</span>
+            <div>
+              <h2>名詞句（名詞＋です 系列）</h2>
+              <p class="grammar-subtitle">學好最基礎的自我介紹與身分描述句型（含口語與較正式否定說法）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th style="width: 185px;">用法</th>
+                <th style="width: 27%;">句型</th>
+                <th>日文例句（點擊 🔊 朗讀）</th>
+                <th style="width: 22%;">中文翻譯</th>
+              </tr>
+            </thead>
+            <tbody id="noun-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grammar-tip-callout">
+          <span class="callout-icon">⭐</span>
+          <div>
+            <strong>小提醒：</strong><strong>は</strong> 用來提示主題（A），<strong>が</strong> 用來表示主語或動作的主角！
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑤ 存在句（あります / います） -->
+      <div id="grammar-existence" class="panel-card grammar-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num">5</span>
             <div>
               <h2>存在句（あります / います）</h2>
               <p class="grammar-subtitle">表達「某個地方有／沒有某個物品、人或動物」的 N5 必考基本句型</p>
@@ -505,8 +580,10 @@
             </div>
           </div>
           <div class="segmented" role="group" aria-label="測驗模式切換">
-            <button class="quiz-mode-btn active" data-quiz-mode="verbs" type="button">動詞四形測驗</button>
-            <button class="quiz-mode-btn" data-quiz-mode="existence" type="button">あります / います 測驗</button>
+            <button class="quiz-mode-btn active" data-quiz-mode="verbs" type="button">動詞四形</button>
+            <button class="quiz-mode-btn" data-quiz-mode="adjectives" type="button">形容詞句型</button>
+            <button class="quiz-mode-btn" data-quiz-mode="nouns" type="button">名詞句</button>
+            <button class="quiz-mode-btn" data-quiz-mode="existence" type="button">あります / います</button>
           </div>
         </div>
 
