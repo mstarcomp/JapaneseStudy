@@ -638,5 +638,418 @@
       ],
       "addedAt": "2026-12-20"
     }
-  ]
+  ],
+  "grammar": {
+    "verbFormsSummary": [
+      {
+        "id": "vf-1",
+        "name": "ます形（敬體）",
+        "tag": "禮貌",
+        "tone": "masu",
+        "usage": "最基本的禮貌形，用在課本、會話中最常見的形式。",
+        "exampleJa": "バスで行きます。",
+        "exampleReading": "ばすでいきます。",
+        "exampleZh": "搭公車去。"
+      },
+      {
+        "id": "vf-2",
+        "name": "て形（連接）",
+        "tag": "連接",
+        "tone": "te",
+        "usage": "用來連接兩個動作，表示「先〜再〜」。",
+        "exampleJa": "朝ごはんを食べて、学校へ行きます。",
+        "exampleReading": "あさごはんをたべて、がっこうへいきます。",
+        "exampleZh": "吃完早餐後去學校。"
+      },
+      {
+        "id": "vf-3",
+        "name": "て形（請求）",
+        "tag": "請求",
+        "tone": "te",
+        "usage": "拜託別人做某事：〜てください。",
+        "exampleJa": "ここに名前を書いてください。",
+        "exampleReading": "ここになまえをかいてください。",
+        "exampleZh": "請在這裡寫名字。"
+      },
+      {
+        "id": "vf-4",
+        "name": "て形（進行）",
+        "tag": "進行",
+        "tone": "te",
+        "usage": "表示正在進行的動作：〜ています。",
+        "exampleJa": "今、勉強しています。",
+        "exampleReading": "いま、べんきょうしています。",
+        "exampleZh": "現在正在讀書。"
+      },
+      {
+        "id": "vf-5",
+        "name": "ない形",
+        "tag": "否定",
+        "tone": "nai",
+        "usage": "表示現在或習慣性的否定。",
+        "exampleJa": "野菜を食べないです。",
+        "exampleReading": "やさいをたべないです。",
+        "exampleZh": "不吃蔬菜。"
+      },
+      {
+        "id": "vf-6",
+        "name": "ない形（請勿）",
+        "tag": "請勿",
+        "tone": "nai",
+        "usage": "請不要〜：〜ないでください。",
+        "exampleJa": "入らないでください。",
+        "exampleReading": "はいらないでください。",
+        "exampleZh": "請不要進入。"
+      },
+      {
+        "id": "vf-7",
+        "name": "辭書形",
+        "tag": "原形",
+        "tone": "dict",
+        "usage": "字典裡查到的原形，用來表示一般事實、未來打算。",
+        "exampleJa": "日本へ行く。",
+        "exampleReading": "にほんへいく。",
+        "exampleZh": "要去日本。"
+      }
+    ],
+    "verbConjugations": [
+      {
+        "id": "vc-1",
+        "isCore": true,
+        "group": "group1",
+        "groupLabel": "一類（特例）",
+        "dict": "行く",
+        "dictReading": "いく",
+        "masu": "行きます",
+        "masuReading": "いきます",
+        "te": "行って",
+        "teReading": "いって",
+        "nai": "行かない",
+        "naiReading": "いかない",
+        "meaning": "去",
+        "note": "一類動詞特例：く 結尾通常變「いて」，但「行く」的て形是促音「行って」！",
+        "distractors": {
+          "te": ["行いて", "行んで", "行して"],
+          "nai": ["行ない", "行きない", "行わない"]
+        }
+      },
+      {
+        "id": "vc-2",
+        "isCore": true,
+        "group": "group2",
+        "groupLabel": "二類（一段）",
+        "dict": "食べる",
+        "dictReading": "たべる",
+        "masu": "食べます",
+        "masuReading": "たべます",
+        "te": "食べて",
+        "teReading": "たべて",
+        "nai": "食べない",
+        "naiReading": "たべない",
+        "meaning": "吃",
+        "note": "二類動詞最簡單：直接去掉字尾「る」，加上 ます／て／ない。",
+        "distractors": {
+          "te": ["食べって", "食べんで", "食べいて"],
+          "nai": ["食べらない", "食べわない", "食べらないです"]
+        }
+      },
+      {
+        "id": "vc-3",
+        "isCore": true,
+        "group": "group3",
+        "groupLabel": "三類（不規則）",
+        "dict": "する",
+        "dictReading": "する",
+        "masu": "します",
+        "masuReading": "します",
+        "te": "して",
+        "teReading": "して",
+        "nai": "しない",
+        "naiReading": "しない",
+        "meaning": "做",
+        "note": "三類不規則動詞：する → します／して／しない，請直接記熟！",
+        "distractors": {
+          "te": ["すって", "すて", "しって"],
+          "nai": ["すない", "すらない", "しらない"]
+        }
+      },
+      {
+        "id": "vc-4",
+        "isCore": true,
+        "group": "group3",
+        "groupLabel": "三類（不規則）",
+        "dict": "来る",
+        "dictReading": "くる",
+        "masu": "来ます",
+        "masuReading": "きます",
+        "te": "来て",
+        "teReading": "きて",
+        "nai": "来ない",
+        "naiReading": "こない",
+        "meaning": "來",
+        "note": "三類不規則動詞！注意漢字「来」的讀音會變：くる → きます → きて → こない！",
+        "distractors": {
+          "masu": ["来ります（くります）", "来ます（くます）", "来ます（こます）"],
+          "te": ["来て（くて）", "来って（くって）", "来て（こて）"],
+          "nai": ["来ない（きない）", "来ない（くない）", "来らない（くらない）"]
+        }
+      },
+      {
+        "id": "vc-5",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "書く",
+        "dictReading": "かく",
+        "masu": "書きます",
+        "masuReading": "かきます",
+        "te": "書いて",
+        "teReading": "かいて",
+        "nai": "書かない",
+        "naiReading": "かかない",
+        "meaning": "寫",
+        "note": "一類「く」結尾：て形變「いて」（書く → 書いて）；ない形變 あ段「か＋ない」。"
+      },
+      {
+        "id": "vc-6",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "飲む",
+        "dictReading": "のむ",
+        "masu": "飲みます",
+        "masuReading": "のみます",
+        "te": "飲んで",
+        "teReading": "のんで",
+        "nai": "飲まない",
+        "naiReading": "のまない",
+        "meaning": "喝",
+        "note": "一類「む・ぶ・ぬ」結尾：て形變撥音濁音「んで」（飲む → 飲んで）。"
+      },
+      {
+        "id": "vc-7",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "買う",
+        "dictReading": "かう",
+        "masu": "買います",
+        "masuReading": "かいます",
+        "te": "買って",
+        "teReading": "かって",
+        "nai": "買わない",
+        "naiReading": "かわない",
+        "meaning": "買",
+        "note": "一類「う」結尾注意：ない形不是「あ」而是「わ＋ない」（買わない）；て形變「って」。"
+      },
+      {
+        "id": "vc-8",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "待つ",
+        "dictReading": "まつ",
+        "masu": "待ちます",
+        "masuReading": "まちます",
+        "te": "待って",
+        "teReading": "まって",
+        "nai": "待たない",
+        "naiReading": "またない",
+        "meaning": "等待",
+        "note": "一類「う・つ・る」結尾：て形都變促音「って」（待つ → 待って）。"
+      },
+      {
+        "id": "vc-9",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "話す",
+        "dictReading": "はなす",
+        "masu": "話します",
+        "masuReading": "はなします",
+        "te": "話して",
+        "teReading": "はなして",
+        "nai": "話さない",
+        "naiReading": "はなさない",
+        "meaning": "說、交談",
+        "note": "一類「す」結尾：て形變「して」（話す → 話して）。"
+      },
+      {
+        "id": "vc-10",
+        "isCore": false,
+        "group": "group1",
+        "groupLabel": "一類（五段）",
+        "dict": "入る",
+        "dictReading": "はいる",
+        "masu": "入ります",
+        "masuReading": "はいります",
+        "te": "入って",
+        "teReading": "はいって",
+        "nai": "入らない",
+        "naiReading": "はいらない",
+        "meaning": "進入",
+        "note": "常考陷阱！「入る」雖以 る 結尾但屬於一類動詞，所以是「入らないでください」。"
+      },
+      {
+        "id": "vc-11",
+        "isCore": false,
+        "group": "group2",
+        "groupLabel": "二類（一段）",
+        "dict": "見る",
+        "dictReading": "みる",
+        "masu": "見ます",
+        "masuReading": "みます",
+        "te": "見て",
+        "teReading": "みて",
+        "nai": "見ない",
+        "naiReading": "みない",
+        "meaning": "看",
+        "note": "二類動詞：去 る 直接加 ます／て／ない。"
+      },
+      {
+        "id": "vc-12",
+        "isCore": false,
+        "group": "group2",
+        "groupLabel": "二類（一段）",
+        "dict": "起きる",
+        "dictReading": "おきる",
+        "masu": "起きます",
+        "masuReading": "おきます",
+        "te": "起きて",
+        "teReading": "おきて",
+        "nai": "起きない",
+        "naiReading": "おきない",
+        "meaning": "起床",
+        "note": "二類動詞：去 る 加 ます／て／ない（例：七時に起きて、コーヒーを飲みます）。"
+      },
+      {
+        "id": "vc-13",
+        "isCore": false,
+        "group": "group2",
+        "groupLabel": "二類（一段）",
+        "dict": "寝る",
+        "dictReading": "ねる",
+        "masu": "寝ます",
+        "masuReading": "ねます",
+        "te": "寝て",
+        "teReading": "ねて",
+        "nai": "寝ない",
+        "naiReading": "ねない",
+        "meaning": "睡覺",
+        "note": "二類動詞：去 る 加 ます／て／ない。"
+      },
+      {
+        "id": "vc-14",
+        "isCore": false,
+        "group": "group3",
+        "groupLabel": "三類（不規則）",
+        "dict": "勉強する",
+        "dictReading": "べんきょうする",
+        "masu": "勉強します",
+        "masuReading": "べんきょうします",
+        "te": "勉強して",
+        "teReading": "べんきょうして",
+        "nai": "勉強しない",
+        "naiReading": "べんきょうしない",
+        "meaning": "讀書、學習",
+        "note": "「名詞＋する」的複合動詞變化完全比照「する」：勉強します／勉強して／勉強しない。"
+      }
+    ],
+    "existencePatterns": [
+      {
+        "id": "ex-1",
+        "categoryLabel": "無生命（もの）",
+        "badgeType": "inanimate",
+        "pattern": "場所＋に＋名詞＋があります",
+        "exampleJa": "部屋にテレビがあります。",
+        "exampleReading": "へやにてれびがあります。",
+        "exampleZh": "房間裡有電視。"
+      },
+      {
+        "id": "ex-2",
+        "categoryLabel": "有生命（人・動物）",
+        "badgeType": "animate",
+        "pattern": "場所＋に＋名詞＋がいます",
+        "exampleJa": "公園に子供がいます。",
+        "exampleReading": "こうえんにこどもがいます。",
+        "exampleZh": "公園裡有小孩。"
+      },
+      {
+        "id": "ex-3",
+        "categoryLabel": "否定（無生命）",
+        "badgeType": "inanimate-neg",
+        "pattern": "場所＋に＋名詞＋がありません",
+        "exampleJa": "ここに本がありません。",
+        "exampleReading": "ここにほんがありません。",
+        "exampleZh": "這裡沒有書。"
+      },
+      {
+        "id": "ex-4",
+        "categoryLabel": "否定（有生命）",
+        "badgeType": "animate-neg",
+        "pattern": "場所＋に＋名詞＋がいません",
+        "exampleJa": "教室に学生がいません。",
+        "exampleReading": "きょうしつにがくせいがいません。",
+        "exampleZh": "教室裡沒有學生。"
+      }
+    ],
+    "existenceQuiz": [
+      {
+        "prompt": "部屋にテレビが（　　　）。",
+        "zh": "房間裡有電視。",
+        "answer": "あります",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「テレビ（電視）」是無生命物品，肯定句用「あります」。"
+      },
+      {
+        "prompt": "公園に子供が（　　　）。",
+        "zh": "公園裡有小孩。",
+        "answer": "います",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「子供（小孩）」是有生命的人，肯定句用「います」。"
+      },
+      {
+        "prompt": "ここに本が（　　　）。",
+        "zh": "這裡沒有書。",
+        "answer": "ありません",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「本（書）」是無生命物品，否定（沒有）用「ありません」。"
+      },
+      {
+        "prompt": "教室に学生が（　　　）。",
+        "zh": "教室裡沒有學生。",
+        "answer": "いません",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「学生（學生）」是有生命的人，否定（沒有）用「いません」。"
+      },
+      {
+        "prompt": "机の上に猫が（　　　）。",
+        "zh": "桌子上有貓。",
+        "answer": "います",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「猫（貓）」是有生命的動物，所以要用「います」喔！"
+      },
+      {
+        "prompt": "駅の前においしいラーメン屋が（　　　）。",
+        "zh": "車站前面有好吃的拉麵店。",
+        "answer": "あります",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「ラーメン屋（拉麵店）」是建築物／場所（無生命），用「あります」。"
+      },
+      {
+        "prompt": "冷蔵庫の中に牛乳が（　　　）。",
+        "zh": "冰箱裡沒有牛奶。",
+        "answer": "ありません",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「牛乳（牛奶）」是無生命物品，否定（沒有）用「ありません」。"
+      },
+      {
+        "prompt": "庭に犬が（　　　）。",
+        "zh": "院子裡沒有狗。",
+        "answer": "いません",
+        "options": ["あります", "います", "ありません", "いません"],
+        "explain": "「犬（狗）」是有生命的動物，否定（沒有）用「いません」。"
+      }
+    ]
+  }
 }

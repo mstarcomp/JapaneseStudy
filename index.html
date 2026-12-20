@@ -53,6 +53,10 @@
         <span class="tab-icon">🎙️</span>
         <span>聽力跟讀 ＋ AI 回饋</span>
       </button>
+      <button class="mode-tab" data-mode="grammar">
+        <span class="tab-icon">📘</span>
+        <span>動詞變化與句型</span>
+      </button>
     </nav>
   </header>
 
@@ -372,6 +376,160 @@
                 <span id="ai-next-tip"></span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 動詞變化與句型分頁 ==================== -->
+    <section id="grammar-view" class="view-section">
+      <!-- 快速跳轉列 -->
+      <div class="grammar-jump-bar">
+        <a href="#grammar-verb-summary" class="jump-pill">① 動詞四形總整理</a>
+        <a href="#grammar-verb-table" class="jump-pill">② 動詞四形變化表</a>
+        <a href="#grammar-existence" class="jump-pill">③ 存在句（あります / います）</a>
+        <a href="#grammar-quiz" class="jump-pill jump-pill-accent">🎯 互動練習測驗</a>
+      </div>
+
+      <!-- ① 動詞四形總整理 -->
+      <div id="grammar-verb-summary" class="panel-card grammar-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num">1</span>
+            <div>
+              <h2>動詞四形總整理（ます形・て形・ない形・辭書形）</h2>
+              <p class="grammar-subtitle">掌握 JLPT N5 最核心的四種動詞變化與用法，點擊例句右側喇叭可即時跟讀</p>
+            </div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th style="width: 190px;">名稱</th>
+                <th style="width: 28%;">用法說明</th>
+                <th>日文例句（點擊 🔊 朗讀）</th>
+                <th style="width: 22%;">中文翻譯</th>
+              </tr>
+            </thead>
+            <tbody id="verb-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ② 動詞四形變化表 -->
+      <div id="grammar-verb-table" class="panel-card grammar-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num">2</span>
+            <div>
+              <h2>動詞四形變化表（代表動詞 ＋ N5 高頻動詞）</h2>
+              <p class="grammar-subtitle">點擊表格中任何一個日文動詞變化即可發音朗讀 🔊</p>
+            </div>
+          </div>
+          <div class="segmented" role="group" aria-label="動詞篩選">
+            <button class="verb-filter-btn active" data-verb-filter="core" type="button">精選代表 (4)</button>
+            <button class="verb-filter-btn" data-verb-filter="all" type="button">全部 N5 (14)</button>
+            <button class="verb-filter-btn" data-verb-filter="group1" type="button">一類</button>
+            <button class="verb-filter-btn" data-verb-filter="group2" type="button">二類</button>
+            <button class="verb-filter-btn" data-verb-filter="group3" type="button">三類</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="grammar-table verb-conj-table">
+            <thead>
+              <tr>
+                <th style="width: 120px;">動詞分類</th>
+                <th>辭書形</th>
+                <th>ます形</th>
+                <th>て形</th>
+                <th>ない形</th>
+                <th style="width: 110px;">中文意思</th>
+              </tr>
+            </thead>
+            <tbody id="verb-conj-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grammar-tip-callout">
+          <span class="callout-icon">💡</span>
+          <div>
+            <strong>小提醒：</strong>て形連接動作（〜て、〜）、請求（〜てください）、進行（〜ています）都會用到，是日語非常重要的變化！特別留意一類特例「<strong>行く → 行って</strong>」與三類不規則「<strong>来る（くる）→ 来ます（きます）→ 来て（きて）→ 来ない（こない）</strong>」。
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 存在句（あります / います） -->
+      <div id="grammar-existence" class="panel-card grammar-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num">3</span>
+            <div>
+              <h2>存在句（あります / います）</h2>
+              <p class="grammar-subtitle">表達「某個地方有／沒有某個物品、人或動物」的 N5 必考基本句型</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th style="width: 170px;">分類</th>
+                <th style="width: 26%;">基本句型</th>
+                <th>日文例句（點擊 🔊 朗讀）</th>
+                <th style="width: 22%;">中文翻譯</th>
+              </tr>
+            </thead>
+            <tbody id="existence-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grammar-tip-callout callout-green">
+          <span class="callout-icon">🌱</span>
+          <div>
+            <strong>小提醒：</strong>有沒有「<strong>東西（無生命）</strong>」用 <strong>あります／ありません</strong>，有沒有「<strong>人或動物（有生命）</strong>」用 <strong>います／いません</strong>！
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 互動練習小測驗 -->
+      <div id="grammar-quiz" class="panel-card grammar-card quiz-card">
+        <div class="grammar-card-header">
+          <div class="grammar-title-group">
+            <span class="grammar-step-num quiz-num">🎯</span>
+            <div>
+              <h2>互動練習測驗（馬上檢驗吸收程度）</h2>
+              <p class="grammar-subtitle">答對會累計今日學習題數與連續天數 🔥</p>
+            </div>
+          </div>
+          <div class="segmented" role="group" aria-label="測驗模式切換">
+            <button class="quiz-mode-btn active" data-quiz-mode="verbs" type="button">動詞四形測驗</button>
+            <button class="quiz-mode-btn" data-quiz-mode="existence" type="button">あります / います 測驗</button>
+          </div>
+        </div>
+
+        <div class="quiz-stage">
+          <div class="quiz-meta-row">
+            <span id="quiz-tag" class="badge badge-daily">動詞變化</span>
+            <span id="quiz-streak-pill" class="score-pill">本次答對 0 / 0 題</span>
+          </div>
+          <p id="quiz-question" class="quiz-question"></p>
+          <p id="quiz-subhint" class="quiz-subhint"></p>
+
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden">
+            <div class="quiz-feedback-head">
+              <strong id="quiz-feedback-title"></strong>
+              <button id="quiz-speak-answer-btn" class="btn-chip" type="button">🔊 聽正確讀音</button>
+            </div>
+            <p id="quiz-feedback-explain"></p>
+          </div>
+
+          <div class="quiz-footer-actions">
+            <button id="quiz-next-btn" class="btn-primary" type="button">下一題 →</button>
           </div>
         </div>
       </div>
