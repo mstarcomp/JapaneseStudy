@@ -1,0 +1,60 @@
+name: Weekly Japanese N5 Content Update
+
+on:
+  # 每週一 00:00 UTC（台灣時間 早上 08:00）自動執行
+  schedule:
+    - cron: "0 0 * * 1"
+  # 支援在 GitHub Actions 頁面手動按按鈕立即更新（可自訂主題）
+  workflow_dispatch:
+    inputs:
+      custom_topic:
+        description: "自訂本次想生成的日文 N5 主題（留空則由系統自動輪替日常/旅遊主題）"
+        required: false
+        default: ""
+      vocab_per_cat:
+        description: "日常生活與日本旅遊各新增幾張單字卡（1～8）"
+        required: false
+        default: "4"
+      shadow_per_cat:
+        description: "日常生活與日本旅遊各新增幾組跟讀句（1～5）"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  update-japanese-n5-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate new weekly N5 vocabulary & shadowing sentences
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
+          VOCAB_PER_CAT: ${{ github.event.inputs.vocab_per_cat || '4' }}
+          SHADOW_PER_CAT: ${{ github.event.inputs.shadow_per_cat || '2' }}
+        run: |
+          python3 scripts/update_content.py \
+            --topic "$CUSTOM_TOPIC" \
+            --vocab-per-cat "$VOCAB_PER_CAT" \
+            --shadow-per-cat "$SHADOW_PER_CAT"
+
+      - name: Commit and push updated database
+        run: |
+          if git diff --quiet data.json data.js; then
+            echo "No content changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json data.js
+          git commit -m "chore(content): weekly Japanese N5 vocab & shadowing update ($(date -u +%Y-%m-%d))"
+          git push
