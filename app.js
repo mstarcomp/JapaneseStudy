@@ -280,10 +280,17 @@
     const meta = window.JAPANESE_STUDY_DATA?.meta;
     const totalV = (window.JAPANESE_STUDY_DATA?.vocab || []).length;
     const totalS = (window.JAPANESE_STUDY_DATA?.shadowing || []).length;
+    const g = getGrammarData();
+    const totalVerbs = (g.verbConjugations || []).length;
+    const totalQuiz =
+      (g.adjectiveQuiz || []).length +
+      (g.nounQuiz || []).length +
+      (g.existenceQuiz || []).length;
+    const statsText = `內建 ${totalV} 張單字卡 · ${totalS} 組跟讀句 · ${totalVerbs} 個動詞 · ${totalQuiz} 題文法測驗`;
     if (meta && meta.lastUpdated) {
-      el.textContent = `🔄 題庫最後更新：${meta.lastUpdated}（${meta.lastTheme || "每週精選"}）｜內建 ${totalV} 張單字卡 · ${totalS} 組跟讀句`;
+      el.textContent = `🔄 題庫最後更新：${meta.lastUpdated}（${meta.lastTheme || "每週精選"}）｜${statsText}`;
     } else {
-      el.textContent = `📚 內建 ${totalV} 張單字卡 · ${totalS} 組跟讀句`;
+      el.textContent = `📚 ${statsText}`;
     }
   }
 
@@ -1223,6 +1230,12 @@
     const tbody = $("verb-conj-tbody");
     if (!tbody) return;
     const allVerbs = getGrammarData().verbConjugations || [];
+    const coreCount = allVerbs.filter((v) => v.isCore).length;
+    const coreBtn = $("verb-filter-core-btn");
+    const allBtn = $("verb-filter-all-btn");
+    if (coreBtn) coreBtn.textContent = `精選代表 (${coreCount})`;
+    if (allBtn) allBtn.textContent = `全部 N5 (${allVerbs.length})`;
+
     const filtered = allVerbs.filter((v) => {
       if (ui.verbFilter === "core") return v.isCore;
       if (ui.verbFilter === "all") return true;
@@ -1232,6 +1245,7 @@
     tbody.innerHTML = "";
     filtered.forEach((v) => {
       const tr = document.createElement("tr");
+      const isNew = isRecentAddition(v.addedAt);
       const makeCell = (word, reading) => {
         const showReading = reading && reading !== word;
         return `
@@ -1243,7 +1257,12 @@
       };
 
       tr.innerHTML = `
-        <td><span class="verb-group-badge vg-${escapeHtml(v.group)}">${escapeHtml(v.groupLabel)}</span></td>
+        <td>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
+            <span class="verb-group-badge vg-${escapeHtml(v.group)}">${escapeHtml(v.groupLabel)}</span>
+            ${isNew ? `<span class="badge badge-new" style="font-size:10px;padding:1px 6px;">NEW</span>` : ""}
+          </div>
+        </td>
         <td>${makeCell(v.dict, v.dictReading)}</td>
         <td>${makeCell(v.masu, v.masuReading)}</td>
         <td>${makeCell(v.te, v.teReading)}</td>

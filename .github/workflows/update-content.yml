@@ -19,6 +19,14 @@ on:
         description: "日常生活與日本旅遊各新增幾組跟讀句（1～5）"
         required: false
         default: "2"
+      verbs_per_week:
+        description: "新增幾個 N5 常用動詞進四形變化表與測驗（1～6）"
+        required: false
+        default: "2"
+      quiz_per_type:
+        description: "形容詞 / 名詞句 / 存在句各新增幾題測驗（1～4）"
+        required: false
+        default: "2"
 
 permissions:
   contents: write
@@ -35,17 +43,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate new weekly N5 vocabulary & shadowing sentences
+      - name: Generate new weekly N5 vocab, shadowing, verbs & grammar quizzes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           VOCAB_PER_CAT: ${{ github.event.inputs.vocab_per_cat || '4' }}
           SHADOW_PER_CAT: ${{ github.event.inputs.shadow_per_cat || '2' }}
+          VERBS_PER_WEEK: ${{ github.event.inputs.verbs_per_week || '2' }}
+          QUIZ_PER_TYPE: ${{ github.event.inputs.quiz_per_type || '2' }}
         run: |
           python3 scripts/update_content.py \
             --topic "$CUSTOM_TOPIC" \
             --vocab-per-cat "$VOCAB_PER_CAT" \
-            --shadow-per-cat "$SHADOW_PER_CAT"
+            --shadow-per-cat "$SHADOW_PER_CAT" \
+            --verbs-per-week "$VERBS_PER_WEEK" \
+            --quiz-per-type "$QUIZ_PER_TYPE"
 
       - name: Commit and push updated database
         run: |
@@ -56,5 +68,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json data.js
-          git commit -m "chore(content): weekly Japanese N5 vocab & shadowing update ($(date -u +%Y-%m-%d))"
+          git commit -m "chore(content): weekly Japanese N5 vocab, verbs & quiz update ($(date -u +%Y-%m-%d))"
           git push

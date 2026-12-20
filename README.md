@@ -48,7 +48,9 @@ python3 server.py
 
 ## 🤖 啟用每週自動更新 N5 題庫（GitHub Actions）
 
-本專案已內建 `.github/workflows/update-content.yml` 與 `scripts/update_content.py`，會在**每週一台灣時間早上 8:00** 自動呼叫 Gemini API 新增 JLPT N5 日常生活與日本旅遊單字卡與跟讀句，並自動提交回 `main` 分支（GitHub Pages 會隨之自動更新）。
+本專案已內建 `.github/workflows/update-content.yml` 與 `scripts/update_content.py`，會在**每週一台灣時間早上 8:00** 自動呼叫 Gemini API 擴充題庫，並自動提交回 `main` 分支（GitHub Pages 會隨之自動更新）：
+- **①～⑤ 基本文法規則講義固定不變**（隨時查得到最乾淨的核心重點）
+- **自動新增**：日常生活與日本旅遊單字卡、跟讀句、**2 個新 N5 動詞**（自動加入動詞四形變化表與測驗），以及**形容詞 / 名詞句 / 存在句各 2 題新互動測驗題**。
 
 只需設定 1 個 Secret 即可啟用：
 1. 打開你的 GitHub 專案頁面 → **Settings** → 左欄 **Secrets and variables** → **Actions**。

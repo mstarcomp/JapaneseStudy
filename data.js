@@ -1,5 +1,5 @@
 // 此檔案由 scripts/update_content.py 依據 data.json 自動產生，請勿手動修改格式
-// 內建題庫：JLPT N5 日常生活 + 日本旅遊實戰
+// 內建題庫：JLPT N5 日常生活 + 日本旅遊實戰 + N5 核心文法與變化
 
 window.JAPANESE_STUDY_DATA = {
   "meta": {
